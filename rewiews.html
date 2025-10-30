@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы - Этносфера</title>
+    <link rel="stylesheet" type="text/css" href="css/style_rewiews.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🌍</div>
+                    <div class="logo-text">Этносфера</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="index.html#about">О проекте</a></li>
+                        <li><a href="peoples.html">Народы</a></li>
+                        <li><a href="maps.html">Карта</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="index.html#contact">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1>Отзывы о проекте</h1>
+                <p>Узнайте, что говорят пользователи о платформе "Этносфера"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section">
+        <div class="container">
+            <div class="reviews-intro">
+                <p>Мы гордимся тем, что наша платформа помогает сохранять и популяризировать культурное наследие народов России. Ваши отзывы помогают нам становиться лучше и развивать проект в правильном направлении.</p>
+            </div>
+            
+            <div id="reviewsGrid" class="reviews-grid">
+                <!-- Отзывы будут загружены через JavaScript -->
+            </div>
+            
+            <!-- Add Review Form -->
+            <div class="add-review-section">
+                <h2 class="section-title">Оставить отзыв</h2>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="userName">Ваше имя</label>
+                        <input type="text" id="userName" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userEmail">Ваш email</label>
+                        <input type="email" id="userEmail" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Оценка</label>
+                        <div class="rating-stars" id="ratingStars">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                        <input type="hidden" id="userRating" value="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reviewText">Текст отзыва</label>
+                        <textarea id="reviewText" class="form-control" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Прикрепить фотографии (максимум 5)</label>
+                        <div class="file-upload">
+                            <input type="file" id="reviewImages" class="file-input" multiple accept="image/*">
+                            <label for="reviewImages" class="file-label">Выбрать файлы</label>
+                            <div class="file-preview" id="filePreview"></div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">Отправить отзыв</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for image preview -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" class="modal-image" src="" alt="Просмотр изображения">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Этносфера</h3>
+                    <p>Цифровая платформа народной культуры России. Сохранение и передача культурного наследия народов Мирнинского района.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Разделы</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="index.html#about">О проекте</a></li>
+                        <li><a href="peoples.html">Народы</a></li>
+                        <li><a href="maps.html">Карта</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="index.html#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ресурсы</h3>
+                    <ul>
+                        <li><a href="#">Энциклопедия культур</a></li>
+                        <li><a href="#">Орнаменты и узоры</a></li>
+                        <li><a href="#">Изучение языков</a></li>
+                        <li><a href="#">Национальная кухня</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li>+7 914 295-39-95</li>
+                        <li>info@etnosfera.ru</li>
+                        <li>Мирнинский район, Россия</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Этносфера - Цифровая платформа народной культуры России. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // База данных отзывов
+        const reviewsData = [
+            {
+                id: 1,
+                userName: "Мария Иванова",
+                userAvatar: "img/peoples/women.png",
+                rating: 5,
+                date: "15.11.2025",
+                text: "Отличная платформа! Как преподаватель истории, я нашла здесь много полезных материалов для своих уроков. Особенно ценю раздел с национальными костюмами - дети в восторге от ярких иллюстраций.",
+                images: [
+                    "https://images.unsplash.com/photo-1598880940089-aa2ad5b9a12e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80",
+                    "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                ]
+            },
+            {
+                id: 2,
+                userName: "Алексей Петров",
+                userAvatar: "img/peoples/men.png",
+                rating: 4,
+                date: "10.11.2025",
+                text: "Как представитель якутской диаспоры, хочу поблагодарить создателей за внимание к нашей культуре. Информация точная и полная. Жду добавления видео-материалов с национальными песнями и танцами.",
+                images: [
+                    "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                ]
+            },
+            {
+                id: 3,
+                userName: "Ольга Сидорова",
+                userAvatar: "img/peoples/women.png",
+                rating: 5,
+                date: "05.11.2025",
+                text: "Использую сайт для подготовки к этнографическим экспедициям. Очень удобная система поиска по категориям. Нашла уникальные орнаменты, которые не встречала в других источниках. Спасибо за ваш труд!",
+                images: [
+                    "https://images.unsplash.com/photo-1547970812-1c6d34a43c94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80",
+                    "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                ]
+            },
+            {
+                id: 4,
+                userName: "Дмитрий Козлов",
+                userAvatar: "img/peoples/men.png",
+                rating: 4,
+                date: "01.11.2025",
+                text: "Отличный проект для студентов-этнографов. База данных народов впечатляет своей полнотой. Хотелось бы видеть больше информации о современных представителях культур.",
+                images: []
+            },
+            {
+                id: 5,
+                userName: "Екатерина Новикова",
+                userAvatar: "img/peoples/women.png",
+                rating: 5,
+                date: "28.10.2025",
+                text: "Как мама двоих детей, я в восторге от этого ресурса! Дети с удовольствием изучают культуры разных народов, особенно им нравятся рецепты национальных блюд. Уже приготовили несколько блюд по вашим рецептам - все получилось вкусно!",
+                images: [
+                    "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80",
+                    "https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                ]
+            },
+            {
+                id: 6,
+                userName: "Анна Волкова",
+                userAvatar: "img/peoples/women.png",
+                rating: 5,
+                date: "25.10.2025",
+                text: "Работаю в сфере туризма и часто использую ваш сайт для подготовки экскурсий. Клиенты всегда в восторге от интересных фактов о культурах народов Якутии. Спасибо за качественный контент!",
+                images: [
+                    "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                ]
+            }
+        ];
+
+        // Функция для отображения отзывов
+        function renderReviews(reviews) {
+            const reviewsGrid = document.getElementById('reviewsGrid');
+            reviewsGrid.innerHTML = '';
+            
+            reviews.forEach(review => {
+                const reviewCard = document.createElement('div');
+                reviewCard.className = 'review-card';
+                
+                // Генерация звезд рейтинга
+                let starsHtml = '';
+                for (let i = 1; i <= 5; i++) {
+                    starsHtml += `<span class="star ${i <= review.rating ? 'active' : ''}">★</span>`;
+                }
+                
+                // Генерация изображений
+                let imagesHtml = '';
+                if (review.images && review.images.length > 0) {
+                    imagesHtml = `<div class="review-images">`;
+                    review.images.forEach((img, index) => {
+                        imagesHtml += `<img src="${img}" alt="Фото от ${review.userName}" class="review-image" data-image="${img}">`;
+                    });
+                    imagesHtml += `</div>`;
+                }
+                
+                reviewCard.innerHTML = `
+                    <div class="review-header">
+                        <img src="${review.userAvatar}" alt="${review.userName}" class="review-avatar">
+                        <div class="review-author">
+                            <h3>${review.userName}</h3>
+                            <div class="review-date">${review.date}</div>
+                        </div>
+                        <div class="review-rating">
+                            ${starsHtml}
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        ${review.text}
+                    </div>
+                    ${imagesHtml}
+                `;
+                
+                reviewsGrid.appendChild(reviewCard);
+            });
+            
+            // Добавляем обработчики для просмотра изображений
+            document.querySelectorAll('.review-image').forEach(img => {
+                img.addEventListener('click', function() {
+                    openImageModal(this.src);
+                });
+            });
+        }
+
+        // Функция для открытия модального окна с изображением
+        function openImageModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            modalImage.src = imageSrc;
+            modal.style.display = 'block';
+        }
+
+        // Функция для закрытия модального окна
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+        }
+
+        // Функция для обработки рейтинга
+        function setupRatingStars() {
+            const stars = document.querySelectorAll('#ratingStars .star');
+            const ratingInput = document.getElementById('userRating');
+            
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    ratingInput.value = rating;
+                    
+                    stars.forEach(s => {
+                        if (parseInt(s.getAttribute('data-rating')) <= rating) {
+                            s.classList.add('active');
+                        } else {
+                            s.classList.remove('active');
+                        }
+                    });
+                });
+                
+                star.addEventListener('mouseover', function() {
+                    const rating = parseInt(this.getAttribute('data-rating'));
+                    
+                    stars.forEach(s => {
+                        if (parseInt(s.getAttribute('data-rating')) <= rating) {
+                            s.style.color = '#FFD700';
+                        } else {
+                            s.style.color = '#ddd';
+                        }
+                    });
+                });
+                
+                star.addEventListener('mouseout', function() {
+                    const currentRating = parseInt(ratingInput.value);
+                    
+                    stars.forEach(s => {
+                        if (parseInt(s.getAttribute('data-rating')) <= currentRating) {
+                            s.style.color = '#FFD700';
+                        } else {
+                            s.style.color = '#ddd';
+                        }
+                    });
+                });
+            });
+        }
+
+        // Функция для обработки загрузки файлов
+        function setupFileUpload() {
+            const fileInput = document.getElementById('reviewImages');
+            const filePreview = document.getElementById('filePreview');
+            const maxFiles = 5;
+            
+            fileInput.addEventListener('change', function() {
+                filePreview.innerHTML = '';
+                const files = Array.from(this.files).slice(0, maxFiles);
+                
+                files.forEach((file, index) => {
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            const previewItem = document.createElement('div');
+                            previewItem.className = 'file-preview-item';
+                            previewItem.innerHTML = `
+                                <img src="${e.target.result}" class="file-preview-img">
+                                <span class="file-remove" data-index="${index}">×</span>
+                            `;
+                            filePreview.appendChild(previewItem);
+                            
+                            // Добавляем обработчик для удаления файла
+                            previewItem.querySelector('.file-remove').addEventListener('click', function() {
+                                previewItem.remove();
+                                // Здесь можно добавить логику для удаления файла из input
+                            });
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    }
+                });
+            });
+        }
+
+        // Функция для обработки формы
+        function setupReviewForm() {
+            const form = document.getElementById('reviewForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const userName = document.getElementById('userName').value;
+                const userEmail = document.getElementById('userEmail').value;
+                const userRating = document.getElementById('userRating').value;
+                const reviewText = document.getElementById('reviewText').value;
+                
+                if (userRating === '0') {
+                    alert('Пожалуйста, поставьте оценку');
+                    return;
+                }
+                
+                // Здесь обычно отправка данных на сервер
+                // Для демонстрации просто покажем сообщение
+                alert('Спасибо за ваш отзыв! После модерации он появится на сайте.');
+                
+                // Очистка формы
+                form.reset();
+                document.getElementById('filePreview').innerHTML = '';
+                document.getElementById('userRating').value = '0';
+                document.querySelectorAll('#ratingStars .star').forEach(star => {
+                    star.classList.remove('active');
+                    star.style.color = '#ddd';
+                });
+            });
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Отображаем отзывы
+            renderReviews(reviewsData);
+            
+            // Настраиваем рейтинг
+            setupRatingStars();
+            
+            // Настраиваем загрузку файлов
+            setupFileUpload();
+            
+            // Настраиваем форму
+            setupReviewForm();
+            
+            // Закрытие модального окна
+            document.querySelector('.close-modal').addEventListener('click', closeImageModal);
+            
+            window.addEventListener('click', function(e) {
+                if (e.target === document.getElementById('imageModal')) {
+                    closeImageModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
